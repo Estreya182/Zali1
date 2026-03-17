@@ -1,0 +1,210 @@
+/* =========================================
+   1. RESET Y ESTILOS GENERALES
+   ========================================= */
+* {
+  box-sizing: border-box; /*le dice al navegador que el grosor del borde y el relleno interno deben incluirse dentro del ancho total */
+  margin: 0;/*quita los margenes que los navegadores ponen por defecto*/
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;/*Crea un espacio interno de 20 píxeles entre los bordes de la pantalla*/
+  max-width: 1200px; /*Evita que tu página se estire infinitamente en monitores gigantes. El contenido nunca será más ancho que 1200 píxeles.*/
+  margin: 0 auto; /* Centra la página en pantallas muy grandes, arriba y abajo coloca 0*/
+}
+
+header {
+  text-align: left;/*alinea el encabezado a la izquierda*/
+  margin-bottom: 20px; /*empuja a los elemnetos de abajo 20px*/
+}
+
+hr {
+  margin: 30px 0;/* da 30px de espacio arriba y abajo y 0 derecha e izquierda*/
+  border: none; /*le quita stylo por defecto */
+  border-top: 2px solid #ccc; /*lo convierte en una linea gris*/
+}
+
+.titulo {
+  margin-bottom: 20px; /*margen en la parte inferior de 20*/
+  font-size: 32px;
+}
+
+/* =========================================
+   2. CAJAS SUPERIORES (A.I.M, S.P. Web)
+   ========================================= */
+.contenedor {
+  display: flex;/*caja flexible para alinear a sus elementos hijos facil en filas y columnas*/
+  flex-wrap: wrap; /* le dice al alemento que si no cabe en la misma linea, lo pasa a la de abajo, sobre todo para movil */
+  gap: 15px;       /* Espacio entre cajas  */
+  width: 100%; /*usa todo el espacio de lo ancho*/
+  justify-content: center;/*centra las cajas horizontalmente*/
+  margin-bottom: 15px; /*espacio en la parte inferior*/
+}
+
+/* los enlaces (<a>) que están dentro de .contenedor, que a su vez están dentro del <nav> */
+nav .contenedor a {
+  text-decoration: none; /*Le quita la clásica raya azul de subrayado a los links*/
+  flex: 1 1 calc(50% - 20px);  /*Esto significa: "Crece si hay espacio (1), encógete si falta espacio (1), y tu tamaño base será el 50% de la pantalla menos 20px (para compensar el gap)". Esto hace que haya exactamente dos cajas por fila*/
+  min-width: 300px;  /*Si la pantalla es muy pequeña y el 50% es menos de 300px, el elemento no se hara más chico. Como no cabe, el flex-wrap: wrap lo empuja a la fila de abajo*/
+}
+
+/* La caja interna 1 */
+.caja1 {
+  width: 100%;       
+  height: 200px;     
+  border: 4px solid black;
+  background: linear-gradient(95deg, black, navy);
+  color: #2898ee;
+  display: flex;
+  justify-content: center; /*que el texto dentro de la caja quede perfectamente centrado tanto vertical como horizontalmente*/
+  align-items: center; /*que el texto dentro de la caja quede perfectamente centrado tanto vertical como horizontalmente*/
+  transition: 0.5s; /*para que la animacion no la haga de golpe*/  
+}
+
+.caja1 h3 {
+  font-size: 35px;
+}
+
+/* La caja 2 (Próximamente) */
+nav > a { /*especifica que es una caja hijo para quitar el subrayado de los enlaces y se comporte como block usando todo el ancho disponible*/
+  text-decoration: none;
+  display: block;
+}
+
+.caja2 {
+  width: 100%;
+  height: 200px;
+  border: 4px solid black;
+  background: linear-gradient(35deg, black, navy);
+  color: #2898ee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;  
+}
+
+.caja2 h3 {
+  font-size: 45px;
+}
+
+/* Efecto Hover */
+.caja1:hover, 
+.caja2:hover {
+  transform: scale(1.05);/*aumenta el tamaño cuando el mouse esta sobre */
+}
+
+/* =========================================
+   3. CAJAS 3 Y 4 (Funciones y Servicios)
+   ========================================= */
+.caja3 {
+  width: 100%;
+  border: 3px solid black;
+  background: navy;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.caja4 {
+  flex: 1 1 calc(50% - 20px);
+  min-width: 250px;
+  border: 3px solid black;
+  background: navy;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+/* =========================================
+   4. LAYOUT RESPONSIVO (Main y Aside)
+   ========================================= */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+/* Sección izquierda (Quiénes somos, etc.) */
+.layout main {
+  flex: 1 1 60%; /* Ocupa el 60% en computadoras */
+  min-width: 300px;
+}
+
+.layout main article {
+  margin-bottom: 25px;
+}
+
+/* Sección derecha (Contacto) */
+.layout aside {
+  flex: 1 1 30%; /* Ocupa el 30% en computadoras */
+  min-width: 280px;
+}
+
+.layout aside article {
+  border: 4px solid black;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.layout aside .titulo {
+  font-size: 35px;
+  margin-bottom: 30px;
+}
+
+.nombres {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+#numero1, #numero2 {
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+/* =========================================
+   5. MEDIA QUERIES (Celulares y Tablets)
+   ========================================= */
+@media (max-width: 768px) { /*Si el ancho de la pantalla del dispositivo es de 768 píxeles o menos (típicamente celulares y tablets verticales), aplica estas reglas sobreescribiendo las anteriores*/
+  .layout main,
+  .layout aside {
+    flex: 1 1 100%; /*Le decimos al main y al aside que olviden el 60% y el 30% que tenían arriba. Ahora ambos exigirán el 100% del ancho de la pantalla*/
+  }
+
+  /* Reducimos un poco las letras de las cajas grandes para que no se desborden en celular */
+  .caja1 h3 {
+    font-size: 28px; /*Como la pantalla del celular es angosta, un tamaño de letra de 45px (el original de caja2) podría romper el diseño o salirse de la caja, simplemente le decimos que en celulares reduzca un poco la letra*/
+  }
+  
+  .caja2 h3 {
+    font-size: 32px; /*Como la pantalla del celular es angosta, un tamaño de letra de 45px (el original de caja2) podría romper el diseño o salirse de la caja, simplemente le decimos que en celulares reduzca un poco la letra*/
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+/* =========================================
+   Estilo para los enlaces de texto en el contenido principal
+   ========================================= */
+
+
+.layout main a {
+  color: inherit; /* Hace que el enlace tome el color del texto que lo rodea (negro) */
+  text-decoration: none;   /* Quita la línea de subrayado */
+}
+
+/* Opcional: Un pequeño efecto al pasar el ratón */
+.layout main a:hover {
+  text-decoration: underline; /* Vuelve a poner la línea solo cuando el ratón pasa por encima */
+}
